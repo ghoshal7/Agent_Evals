@@ -1,0 +1,34 @@
+[project]
+name = "evalkit"
+version = "0.1.0"
+description = "Centralized evaluation library for GenAI applications, built on OpenInference and Phoenix."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+phoenix = [
+    "arize-phoenix",
+    "arize-phoenix-otel",
+    "openinference-instrumentation-openai",
+]
+langgraph = [
+    "langgraph",
+    "langchain-openai",
+    "openinference-instrumentation-langchain",
+]
+adk = [
+    "google-adk",
+    "openinference-instrumentation-google-adk",
+]
+all = ["evalkit[openai,phoenix,langgraph,adk]"]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
